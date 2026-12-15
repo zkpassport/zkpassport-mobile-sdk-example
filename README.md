@@ -13,6 +13,12 @@ and a small server that verifies their proofs. Use them to try the SDK or as a s
 **How it works:** the app asks for a proof, such as "18 or older". The SDK reads the user's ID and creates the proof.
 The app sends the proof to the server, and the server verifies it.
 
+| 1. Tap a button in the example app | 2. The SDK shows the request | 3. The server's answer appears |
+|:-:|:-:|:-:|
+| <img src="screenshots/app.png" width="240" alt="SDK Host with the server address and the list of buttons"> | <img src="screenshots/request.png" width="240" alt="The SDK's screen asks to check that you are 18 or older"> | <img src="screenshots/result.png" width="240" alt="SDK Host shows verified: true below the buttons"> |
+
+<sub>The Android app. Between steps 2 and 3, the SDK scans the ID and reads its chip.</sub>
+
 ## Before you start
 
 You need Node.js 22.13 or newer for the server, a passport or ID card with a chip, and the tools for one platform:
