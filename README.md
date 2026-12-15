@@ -1,71 +1,132 @@
-# ZKPassport mobile SDK examples
+# ZKPassport Mobile SDK examples
 
-Small apps that use the [ZKPassport mobile SDK](https://github.com/zkpassport/zkpassport-packages/blob/rb/mobile-sdk-crate/mobile-sdk/README.md),
-and a server that checks their proofs.
+Example apps for the [ZKPassport Mobile SDK](https://github.com/zkpassport/zkpassport-packages/blob/rb/mobile-sdk-crate/mobile-sdk/README.md),
+and a small server that verifies their proofs. Use them to try the SDK or as a starting point for your own app.
 
-| Folder | What it is |
+| Folder | What's inside |
 |---|---|
-| `server/` | Node server that checks the proofs with `verify()` from `@zkpassport/sdk` |
-| `ios/` | iOS app "SDK Host" (SwiftUI) |
-| `android/` | Android app "SDK Host" (Jetpack Compose) |
-| `react-native/` | Expo app "SDK Host RN" |
+| [`server/`](server) | Node.js server that verifies proofs with [`@zkpassport/sdk`](https://www.npmjs.com/package/@zkpassport/sdk) |
+| [`ios/`](ios) | **SDK Host**, a SwiftUI app |
+| [`android/`](android) | **SDK Host**, a Jetpack Compose app |
+| [`react-native/`](react-native) | **SDK Host RN**, an Expo app for iOS and Android |
 
-Each app asks for a proof, such as "18 or older", shows the SDK's screens, and sends the proofs to the server.
+**How it works:** the app asks for a proof, such as "18 or older". The SDK reads the user's ID and creates the proof.
+The app sends the proof to the server, and the server verifies it.
 
-You need an iPhone or a 64-bit ARM Android phone with NFC, and a passport or ID card with a chip.
+## Before you start
 
-## 1. Start the server
+You need Node.js 22.13 or newer for the server, a passport or ID card with a chip, and the tools for one platform:
 
-Needs Node 22 or newer.
+| Platform | Phone | Tools |
+|---|---|---|
+| iOS | iPhone with iOS 16.4 or newer | Mac with Xcode (tested with 26.6) and a paid Apple Developer account, which NFC requires |
+| Android | Android 8 or newer, 64-bit ARM, with NFC | JDK 17 and the Android SDK |
+| React Native | Same as above | Same as above, plus CocoaPods for iOS |
+
+> [!TIP]
+> No passport or phone at hand? The Android app includes a [test passport](#try-it-without-an-id) that also works in an
+> emulator.
+
+## Quick start
+
+### 1. Start the server
 
 ```sh
-cd server
+git clone https://github.com/zkpassport/zkpassport-mobile-sdk-example.git
+cd zkpassport-mobile-sdk-example/server
 npm install
 npm run dev
 ```
 
-It prints the addresses to enter in the apps. The phone and the computer must be on the same Wi-Fi.
+The server prints its addresses. You'll enter the one with your computer's IP address in the app, for example
+`http://192.168.1.11:3000`.
 
-## 2. Run an app
+Leave the server running, and make sure your phone and computer are on the same Wi-Fi network.
 
-**iOS** (Xcode)
+### 2. Run an app
 
-1. Open `ios/ZKPassportHost.xcodeproj` and pick your iPhone.
-2. In Signing & Capabilities, set your own team and bundle id.
-3. Press Run.
+Pick one platform. Open a second terminal in the root folder of this repo.
 
-**Android** (JDK 17 and the Android SDK; phone with USB debugging on)
+#### iOS
 
-```sh
-cd android
-./gradlew :app:installRelease
-```
+1. Open `ios/ZKPassportHost.xcodeproj` in Xcode.
+2. Select the `ZKPassportHost` target. Under **Signing & Capabilities**, choose your team and enter your own bundle
+   identifier.
+3. Connect your iPhone, select it at the top of the window, and press **Run**.
 
-**React Native** (Expo)
+#### Android
 
-```sh
-cd react-native
-npm install
-npx expo prebuild
-npm run android   # or: npm run ios
-```
+1. Turn on USB debugging on your phone and connect it to your computer.
+2. Install the app:
 
-For iOS, first set your own `appleTeamId` and `bundleIdentifier` in `react-native/app.config.js`.
+   ```sh
+   cd android
+   ./gradlew :app:installRelease
+   ```
 
-## 3. Prove something
+3. Open **SDK Host** on your phone.
 
-1. Enter the server's address and tap "Check server". On iOS, allow local network access when asked.
-2. Tap "Prove age 18+" and follow the screens.
-3. The server's answer shows below the buttons: `"verified":true`.
+#### React Native
 
-## Change a check
+1. Connect your phone. On Android, turn on USB debugging first.
+2. For iOS only: set your own `appleTeamId` and `bundleIdentifier` in `react-native/app.config.js`.
+3. Install and start the app:
 
-The app and the server each hold their own copy of a check, so that the server never trusts the app's. Change both:
+   ```sh
+   cd react-native
+   npm install
+   npm run android   # for iOS: npm run ios
+   ```
 
-- server: `checks` in `server/server.mjs`
-- iOS: `Check` in `ios/ZKPassportHost/ContentView.swift`
-- Android: `Check` in `android/app/src/main/java/app/zkpassport/sdkhost/MainActivity.kt`
-- React Native: `CHECKS` in `react-native/App.tsx`
+### 3. Create your first proof
 
-What does not work yet, such as a face match, is in the
-[SDK's readme](https://github.com/zkpassport/zkpassport-packages/blob/rb/mobile-sdk-crate/mobile-sdk/README.md#known-to-fail-in-this-version).
+1. Enter the server address from step 1 and tap **Check server**. You should see `{"ok":true}`. If your iPhone asks for
+   access to your local network, allow it.
+2. Tap **Prove age 18+** and follow the instructions on the screen.
+3. Look at the server's answer below the buttons. `"verified":true` means that the proof is valid.
+
+## Try it without an ID
+
+In the Android app, tap **Prove age 18+ with test passport**. It uses a made-up passport, so there is nothing to scan.
+
+This also works in a 64-bit ARM emulator, the default on Macs with Apple silicon. There, enter `http://10.0.2.2:3000` as
+the server address.
+
+## What you can try
+
+| Button | What it shows | iOS | Android | React Native |
+|---|---|:-:|:-:|:-:|
+| Prove age 18+ | The simplest request | ✅ | ✅ | ✅ |
+| … and show nationality | Reveals one detail from the ID | ✅ | ✅ | |
+| … without a unique id | The server can't recognize a returning user | ✅ | ✅ | |
+| … as one proof for a contract | A single proof for a contract on an EVM chain | ✅ | ✅ | ✅ |
+| … as one proof for Aztec | A single proof for a contract on Aztec | ✅ | ✅ | ✅ |
+| … with more conditions | Expiry date, nationality, issuing country and sanctions, linked to a wallet address | ✅ | ✅ | ✅ |
+| … with test passport | No ID needed | Debug builds | ✅ | |
+| Prove with a dashboard policy | Uses conditions set in the ZKPassport dashboard | ✅ | ✅ | ✅ |
+
+Face match, Aadhaar and IDs without a chip don't work in third-party apps yet. See the
+[current limits](https://github.com/zkpassport/zkpassport-packages/blob/rb/mobile-sdk-crate/mobile-sdk/README.md#known-to-fail-in-this-version).
+
+## Change a request
+
+Each request is defined twice: in the app, which asks for the proof, and on the server, which verifies it. This way, the
+server never has to trust what the app says it asked for. Always change both, or verification will fail.
+
+| Where | What to change |
+|---|---|
+| Server | `checks` in [`server.mjs`](server/server.mjs) |
+| iOS | `Check` in [`ContentView.swift`](ios/ZKPassportHost/ContentView.swift) |
+| Android | `Check` in [`MainActivity.kt`](android/app/src/main/java/app/zkpassport/sdkhost/MainActivity.kt) |
+| React Native | `CHECKS` in [`App.tsx`](react-native/App.tsx) |
+
+The examples use `localhost` as their domain. In your own app and server, use your website's domain.
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| **Check server** fails | Check that both devices are on the same Wi-Fi and that the address is right. On iPhone, also turn on the app under Settings > Privacy & Security > Local Network. |
+| `EADDRINUSE` when the server starts | Port 3000 is already in use. Run `PORT=3001 npm run dev` and use the new address in the app. |
+| `SDK location not found` on Android | Set `ANDROID_HOME` to your Android SDK folder. On a Mac, this is usually `~/Library/Android/sdk`. |
+| Changes to `app.config.js` have no effect | Run `npx expo prebuild --clean` in `react-native/`, then start the app again. |
