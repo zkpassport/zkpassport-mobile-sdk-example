@@ -1,0 +1,69 @@
+{
+  "originHash" : "c8da71b256c612e4f324227b374d8ab5c3aceb958a5ae5cb29d1de0158af35e6",
+  "pins" : [
+    {
+      "identity" : "documentreader-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/regulaforensics/DocumentReader-Swift-Package.git",
+      "state" : {
+        "revision" : "6a4e7ce0609e2233c5cbfed4f956bb8430be2af4",
+        "version" : "9.11.7500"
+      }
+    },
+    {
+      "identity" : "documentreaderfullauth-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/regulaforensics/DocumentReaderFullAuth-Swift-Package.git",
+      "state" : {
+        "revision" : "12c1ec0db6628e3b5ab98d27e07140a4bb6f21e8",
+        "version" : "9.11.22081"
+      }
+    },
+    {
+      "identity" : "regulacommon-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/regulaforensics/RegulaCommon-Swift-Package.git",
+      "state" : {
+        "revision" : "09f30b90caf45a6afd4e82431ac4b5fc341e07d3",
+        "version" : "9.11.3116"
+      }
+    },
+    {
+      "identity" : "swoir",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Swoir/Swoir",
+      "state" : {
+        "revision" : "2c3101cee5eed12d3dcc63f87ed95917cc436ddf",
+        "version" : "1.0.0-3"
+      }
+    },
+    {
+      "identity" : "swoircore",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Swoir/SwoirCore.git",
+      "state" : {
+        "revision" : "fb88807fd62dc9143dfac90e81442dd1e64e5a30",
+        "version" : "0.11.0"
+      }
+    },
+    {
+      "identity" : "swoirenberg",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Swoir/Swoirenberg.git",
+      "state" : {
+        "revision" : "7de2a75c229933dc60fc6267abe950ebe2ec2795",
+        "version" : "1.0.0-3"
+      }
+    },
+    {
+      "identity" : "zkpassport-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/zkpassport/zkpassport-swift",
+      "state" : {
+        "revision" : "ad05b3148bd1ed03047b767cb17e9a733749206b",
+        "version" : "0.1.3"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -1,0 +1,14 @@
+{
+  "name": "zkpassport-sdk-example-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server.mjs"
+  },
+  "dependencies": {
+    "@zkpassport/sdk": "0.22.1"
+  }
+}

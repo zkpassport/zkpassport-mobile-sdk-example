@@ -1,0 +1,21 @@
+{
+  "name": "zkpassport-sdk-react-native-host",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "android": "expo run:android --variant release",
+    "ios": "expo run:ios --configuration Release --device"
+  },
+  "dependencies": {
+    "@zkpassport/react-native": "https://github.com/zkpassport/zkpassport-packages/releases/download/mobile-sdk-v0.1.3/zkpassport-react-native-0.1.3.tgz",
+    "expo": "~57.0.0",
+    "expo-build-properties": "~57.0.23",
+    "react": "19.2.3",
+    "react-native": "0.86.3"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.10",
+    "typescript": "~5.9.2"
+  }
+}
