@@ -1,6 +1,6 @@
 # ZKPassport Mobile SDK examples
 
-Example apps for the [ZKPassport Mobile SDK](https://github.com/zkpassport/zkpassport-packages/blob/rb/mobile-sdk-crate/mobile-sdk/README.md),
+Example apps for the [ZKPassport Mobile SDK](https://github.com/zkpassport/zkpassport-packages/blob/main/mobile-sdk/README.md),
 and a small server that verifies their proofs. Use them to try the SDK or as a starting point for your own app.
 
 | Folder | What's inside |
@@ -112,7 +112,7 @@ the server address.
 | Prove with a dashboard policy | Uses conditions set in the ZKPassport dashboard | ✅ | ✅ | ✅ |
 
 Face match, Aadhaar and IDs without a chip don't work in third-party apps yet. See the
-[current limits](https://github.com/zkpassport/zkpassport-packages/blob/rb/mobile-sdk-crate/mobile-sdk/README.md#known-to-fail-in-this-version).
+[current limits](https://github.com/zkpassport/zkpassport-packages/blob/main/mobile-sdk/README.md#known-to-fail-in-this-version).
 
 ## Change a request
 
