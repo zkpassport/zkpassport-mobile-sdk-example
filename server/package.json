@@ -9,6 +9,6 @@
     "dev": "node --watch server.mjs"
   },
   "dependencies": {
-    "@zkpassport/sdk": "0.22.1"
+    "@zkpassport/sdk": "0.24.0"
   }
 }
