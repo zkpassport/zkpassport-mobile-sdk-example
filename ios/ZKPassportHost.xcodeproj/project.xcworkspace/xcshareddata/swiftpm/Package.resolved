@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/zkpassport/zkpassport-swift",
       "state" : {
-        "revision" : "a8fc00b01112e89b438454c018c38f4341129a81",
-        "version" : "0.1.5"
+        "revision" : "9ce498609d900c1e4d4dbba037b8736e3719fa57",
+        "version" : "0.1.6"
       }
     }
   ],
